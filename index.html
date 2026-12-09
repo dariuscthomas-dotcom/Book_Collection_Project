@@ -61,7 +61,7 @@
     }
     .btn-primary:hover { background: var(--accent-hover); }
     .btn-xs {
-      padding: 3px 7px;
+      padding: 4px 8px;
       border-radius: 5px;
       border: 1px solid var(--border);
       background: var(--bg);
@@ -69,12 +69,16 @@
       font-size: 0.72rem;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
     }
     .btn-xs:hover { color: var(--text); border-color: var(--accent); }
-    .btn-xs.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
+    .btn-xs.start-btn {
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+    }
+    .btn-xs.start-btn:hover {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: var(--gold);
     }
 
     /* Mode Tabs */
@@ -199,9 +203,13 @@
     .search-row input { flex: 1; min-width: 240px; }
     .filter-selects {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      grid-template-columns: 1fr 1fr 1fr auto;
       gap: 8px;
       margin-bottom: 12px;
+      align-items: center;
+    }
+    @media (max-width: 720px) {
+      .filter-selects { grid-template-columns: 1fr; }
     }
     .pills { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 14px; }
     .pill {
@@ -239,6 +247,7 @@
     }
     .book-card:hover { border-color: #3b465c; }
     .book-card.clickable { cursor: pointer; }
+    .book-card.reading-card { border-left: 3px solid var(--gold); }
     .book-title { font-size: 0.96rem; font-weight: 700; line-height: 1.35; margin-bottom: 3px; }
     .book-meta { font-size: 0.78rem; color: var(--muted); }
     .badges { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
@@ -255,6 +264,7 @@
     .st-want { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
     .st-dnf { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
     .st-hl { background: rgba(139, 92, 246, 0.24); color: #ddd6fe; }
+    .st-rating { background: rgba(245, 158, 11, 0.14); color: #fbbf24; }
 
     .card-footer {
       display: flex;
@@ -263,6 +273,12 @@
       gap: 6px;
       padding-top: 8px;
       border-top: 1px solid #202736;
+      flex-wrap: wrap;
+    }
+    .card-footer-actions {
+      display: flex;
+      gap: 5px;
+      align-items: center;
     }
     .status-select {
       width: auto;
@@ -469,9 +485,11 @@
       <select id="sort-select">
         <option value="az">Sort: A – Z</option>
         <option value="highlights">Most Highlights</option>
+        <option value="rating">Highest Rated</option>
         <option value="pages-desc">Pages: High to Low</option>
         <option value="pages-asc">Pages: Low to High</option>
       </select>
+      <button class="btn" id="clear-filters-btn" style="display:none;padding:7px 11px;font-size:0.8rem;">Clear Filters</button>
     </div>
 
     <div class="pills" id="status-pills"></div>
@@ -482,7 +500,8 @@
   <main id="view-reader" style="display:none;">
     <div class="search-row">
       <input type="text" id="reader-search" placeholder="Filter highlights by keyword or book title..." />
-      <button class="btn" id="reader-shuffle-btn">Random Quote</button>
+      <button class="btn btn-primary" id="reader-random-quote-btn">Random Quote</button>
+      <button class="btn" id="reader-all-quotes-btn" style="display:none;">Show All Quotes</button>
     </div>
     <div class="reader-layout">
       <aside class="reader-sidebar" id="reader-sidebar"></aside>
@@ -521,7 +540,8 @@
       sortBy: "az",
       search: "",
       readerBookId: "all",
-      readerSearch: ""
+      readerSearch: "",
+      randomSingleQuote: null
     };
 
     function applyReconcileRules(bookList) {
@@ -624,14 +644,14 @@
                 <div style="font-weight:700;font-size:0.9rem;">${b.title}</div>
                 <div style="font-size:0.76rem;color:var(--muted);">${b.author}${b.pages ? ` • ${b.pages} pp.` : ""}</div>
               </div>
-              <div style="display:flex;gap:4px;">
+              <div style="display:flex;gap:4px;flex-wrap:wrap;">
                 ${b.highlights.length ? `<button class="btn-xs" onclick="openBookModal('${b.id}')">Highlights (${b.highlights.length})</button>` : ""}
                 <button class="btn-xs" onclick="setBookStatus('${b.id}', 'Read')">Mark Read</button>
-                <button class="btn-xs" onclick="setBookStatus('${b.id}', 'Want to Read')">Pause</button>
+                <button class="btn-xs" onclick="setBookStatus('${b.id}', 'Want to Read')">Move to Want</button>
               </div>
             </div>
           `).join("")
-        : `<div class="book-meta">No books currently marked active.</div>`;
+        : `<div class="book-meta">No books currently marked active. Click "Start Reading" on any Want to Read card below.</div>`;
 
       const wantTopics = [...new Set(
         state.books.filter(b => b.status === "Want to Read" && b.topic).map(b => b.topic)
@@ -669,7 +689,7 @@
           ${pick.author} • ${pick.pages ? `${pick.pages} pp.` : "Pages unknown"} • ${pick.topic || "General"}
         </div>
         <div style="margin-top:6px;">
-          <button class="btn-xs" onclick="setBookStatus('${pick.id}', 'Currently Reading')">Start Reading Now</button>
+          <button class="btn-xs start-btn" onclick="setBookStatus('${pick.id}', 'Currently Reading')">Start Reading Now</button>
         </div>
       `;
     }
@@ -712,6 +732,9 @@
       document.getElementById("format-filter").innerHTML = `<option value="all">All Formats</option>` + formats.map(f =>
         `<option value="${f}" ${state.formatFilter === f ? "selected" : ""}>${f}</option>`
       ).join("");
+
+      const hasFilters = state.statusFilter !== "All" || state.topicFilter !== "all" || state.formatFilter !== "all" || state.search.trim() !== "";
+      document.getElementById("clear-filters-btn").style.display = hasFilters ? "inline-block" : "none";
     }
 
     function setStatusFilter(k) {
@@ -742,14 +765,25 @@
 
       if (state.sortBy === "az") list.sort((a, b) => a.title.localeCompare(b.title));
       if (state.sortBy === "highlights") list.sort((a, b) => b.highlights.length - a.highlights.length);
+      if (state.sortBy === "rating") list.sort((a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0));
       if (state.sortBy === "pages-desc") list.sort((a, b) => (Number(b.pages) || 0) - (Number(a.pages) || 0));
       if (state.sortBy === "pages-asc") list.sort((a, b) => (Number(a.pages) || 0) - (Number(b.pages) || 0));
 
       document.getElementById("books-grid").innerHTML = list.length
         ? list.map(b => {
             const hlCount = b.highlights.length;
+            const isReading = b.status === "Currently Reading";
+            const isWant = b.status === "Want to Read";
+
+            let quickMoveBtn = "";
+            if (isWant) {
+              quickMoveBtn = `<button class="btn-xs start-btn" onclick="setBookStatus('${b.id}', 'Currently Reading')">Start Reading</button>`;
+            } else if (isReading) {
+              quickMoveBtn = `<button class="btn-xs" onclick="setBookStatus('${b.id}', 'Want to Read')">Move to Want</button>`;
+            }
+
             return `
-              <div class="book-card ${hlCount ? "clickable" : ""}" onclick="if(!event.target.closest('select,button')) openBookModal('${b.id}')">
+              <div class="book-card ${hlCount ? "clickable" : ""} ${isReading ? "reading-card" : ""}" onclick="if(!event.target.closest('select,button')) openBookModal('${b.id}')">
                 <div>
                   <div class="book-title">${b.title}</div>
                   <div class="book-meta">${b.author}${b.pages ? ` • ${b.pages} pp.` : ""}</div>
@@ -757,6 +791,7 @@
                 <div class="badges">
                   <span class="badge ${statusBadgeClass(b.status)}">${b.status}</span>
                   ${b.topic ? `<span class="badge">${b.topic}</span>` : ""}
+                  ${b.rating ? `<span class="badge st-rating">★ ${b.rating}</span>` : ""}
                   ${hlCount > 0 ? `<span class="badge st-hl">Highlights (${hlCount})</span>` : ""}
                 </div>
                 <div class="card-footer">
@@ -765,7 +800,10 @@
                       `<option value="${opt}" ${b.status === opt ? "selected" : ""}>${opt}</option>`
                     ).join("")}
                   </select>
-                  ${hlCount > 0 ? `<button class="btn-xs" onclick="openBookModal('${b.id}')">Read Highlights</button>` : ""}
+                  <div class="card-footer-actions">
+                    ${quickMoveBtn}
+                    ${hlCount > 0 ? `<button class="btn-xs" onclick="openBookModal('${b.id}')">Highlights</button>` : ""}
+                  </div>
                 </div>
               </div>
             `;
@@ -780,17 +818,34 @@
 
       const sidebar = document.getElementById("reader-sidebar");
       sidebar.innerHTML =
-        `<button class="reader-book-btn ${state.readerBookId === "all" ? "active" : ""}" onclick="selectReaderBook('all')">
+        `<button class="reader-book-btn ${state.readerBookId === "all" && !state.randomSingleQuote ? "active" : ""}" onclick="selectReaderBook('all')">
           <span>All Highlighted Books</span>
           <span class="badge">${booksWithHl.length}</span>
         </button>` +
         booksWithHl.map(b => `
-          <button class="reader-book-btn ${String(state.readerBookId) === String(b.id) ? "active" : ""}" onclick="selectReaderBook('${b.id}')">
+          <button class="reader-book-btn ${String(state.readerBookId) === String(b.id) && !state.randomSingleQuote ? "active" : ""}" onclick="selectReaderBook('${b.id}')">
             <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${b.title}</span>
             <span class="badge st-hl">${b.highlights.length}</span>
           </button>
         `).join("");
 
+      const allQuotesBtn = document.getElementById("reader-all-quotes-btn");
+      if (state.randomSingleQuote) {
+        allQuotesBtn.style.display = "inline-block";
+        const item = state.randomSingleQuote;
+        document.getElementById("reader-feed").innerHTML = `
+          <div class="quote-card" style="border-left-color:var(--gold);">
+            <div style="font-size:1.02rem;">"${item.quote}"</div>
+            <div class="quote-card-meta">
+              <span><strong>${item.title}</strong> — ${item.author}</span>
+              <span>Surprise Highlight</span>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      allQuotesBtn.style.display = "none";
       const rq = state.readerSearch.trim().toLowerCase();
       const targetBooks = state.readerBookId === "all"
         ? booksWithHl
@@ -818,6 +873,7 @@
     }
 
     function selectReaderBook(id) {
+      state.randomSingleQuote = null;
       state.readerBookId = id;
       renderHighlightReader();
     }
@@ -842,20 +898,50 @@
     });
 
     document.getElementById("pick-roll-btn").addEventListener("click", rollNextRead);
-    document.getElementById("search-input").addEventListener("input", e => { state.search = e.target.value; renderGrid(); });
-    document.getElementById("topic-filter").addEventListener("change", e => { state.topicFilter = e.target.value; renderGrid(); });
-    document.getElementById("format-filter").addEventListener("change", e => { state.formatFilter = e.target.value; renderGrid(); });
-    document.getElementById("sort-select").addEventListener("change", e => { state.sortBy = e.target.value; renderGrid(); });
+    document.getElementById("search-input").addEventListener("input", e => {
+      state.search = e.target.value;
+      renderFiltersAndSummary();
+      renderGrid();
+    });
+    document.getElementById("topic-filter").addEventListener("change", e => {
+      state.topicFilter = e.target.value;
+      renderFiltersAndSummary();
+      renderGrid();
+    });
+    document.getElementById("format-filter").addEventListener("change", e => {
+      state.formatFilter = e.target.value;
+      renderFiltersAndSummary();
+      renderGrid();
+    });
+    document.getElementById("sort-select").addEventListener("change", e => {
+      state.sortBy = e.target.value;
+      renderGrid();
+    });
+    document.getElementById("clear-filters-btn").addEventListener("click", () => {
+      state.statusFilter = "All";
+      state.topicFilter = "all";
+      state.formatFilter = "all";
+      state.search = "";
+      document.getElementById("search-input").value = "";
+      renderAll();
+    });
 
     document.getElementById("reader-search").addEventListener("input", e => {
+      state.randomSingleQuote = null;
       state.readerSearch = e.target.value;
       renderHighlightReader();
     });
-    document.getElementById("reader-shuffle-btn").addEventListener("click", () => {
-      const booksWithHl = state.books.filter(b => b.highlights.length > 0);
-      if (!booksWithHl.length) return;
-      const randomBook = booksWithHl[Math.floor(Math.random() * booksWithHl.length)];
-      state.readerBookId = randomBook.id;
+    document.getElementById("reader-random-quote-btn").addEventListener("click", () => {
+      const pool = [];
+      state.books.forEach(b => {
+        b.highlights.forEach(q => pool.push({ quote: q, title: b.title, author: b.author }));
+      });
+      if (!pool.length) return;
+      state.randomSingleQuote = pool[Math.floor(Math.random() * pool.length)];
+      renderHighlightReader();
+    });
+    document.getElementById("reader-all-quotes-btn").addEventListener("click", () => {
+      state.randomSingleQuote = null;
       renderHighlightReader();
     });
 
