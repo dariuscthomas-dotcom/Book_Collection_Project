@@ -8,9 +8,9 @@
     :root {
       --bg: #0d1015;
       --surface: #161b24;
-      --surface-hover: #191f2a;
+      --surface-alt: #1b222e;
+      --surface-hover: #1f2837;
       --border: #283040;
-      --border-hover: #3b465c;
       --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #3b82f6;
@@ -25,676 +25,737 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding: 20px 16px 64px;
-      max-width: 1020px;
+      padding: 18px 16px 72px;
+      max-width: 1140px;
       margin: 0 auto;
     }
+
     header {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
       padding-bottom: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       border-bottom: 1px solid var(--border);
     }
-    h1 { font-size: 1.5rem; letter-spacing: -0.02em; }
-    .meta { font-size: 0.85rem; color: var(--muted); }
+    h1 { font-size: 1.45rem; letter-spacing: -0.02em; }
+    .meta-stats { font-size: 0.82rem; color: var(--muted); }
+    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-    /* Search & Action Row */
-    .top-bar {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    input[type="search"] {
-      width: 100%;
-      padding: 12px 14px;
+    .btn {
+      padding: 8px 13px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 0.98rem;
-      outline: none;
-    }
-    input[type="search"]:focus { border-color: var(--accent); }
-    .pick-btn {
-      padding: 12px 16px;
-      border-radius: 8px;
-      border: none;
-      background: var(--accent);
-      color: #fff;
-      font-weight: 600;
-      font-size: 0.92rem;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.15s ease;
-    }
-    .pick-btn:hover { background: var(--accent-hover); }
-
-    /* Dropdown Filters */
-    .dropdowns {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    select {
-      padding: 9px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.88rem;
-      outline: none;
-      cursor: pointer;
-    }
-    select:focus { border-color: var(--accent); }
-
-    /* Quick Pills */
-    .pills {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-    .pill {
-      padding: 6px 13px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
       font-size: 0.84rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-    .pill:hover { background: #1e2532; color: var(--text); }
-    .pill.active {
-      background: var(--text);
-      color: var(--bg);
-      border-color: var(--text);
       font-weight: 600;
-    }
-
-    /* Randomizer Spotlight */
-    #spotlight {
-      display: none;
-      background: linear-gradient(135deg, #172033, #1e293b);
-      border: 1px solid var(--accent);
-      border-radius: 10px;
-      padding: 16px;
-      margin-bottom: 18px;
-      position: relative;
       cursor: pointer;
     }
-    #spotlight .eyebrow {
+    .btn:hover { background: var(--surface-hover); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-xs {
+      padding: 3px 7px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
       font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #60a5fa;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-    #spotlight .pick-title { font-size: 1.2rem; font-weight: 700; }
-    #spotlight .pick-meta { font-size: 0.88rem; color: var(--muted); margin-top: 4px; }
-    #close-spotlight {
-      position: absolute;
-      top: 12px;
-      right: 14px;
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 1.1rem;
+      font-weight: 600;
       cursor: pointer;
     }
-
-    /* Results Bar */
-    .results-bar {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .btn-xs:hover { color: var(--text); border-color: var(--accent); }
+    .btn-xs.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
     }
-    .reset-btn {
-      background: none;
-      border: none;
-      color: #60a5fa;
-      font-size: 0.82rem;
-      font-weight: 500;
-      cursor: pointer;
-      display: none;
-    }
-    .reset-btn:hover { text-decoration: underline; }
 
-    /* Grid & Cards */
-    .grid {
+    .top-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      grid-template-columns: 1.25fr 1fr;
       gap: 12px;
+      margin-bottom: 16px;
     }
-    .card {
+    @media (max-width: 820px) {
+      .top-grid { grid-template-columns: 1fr; }
+    }
+    .panel {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
     }
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: var(--border-hover);
-      background: var(--surface-hover);
-    }
-    .card.accent-read { border-left: 3px solid var(--green); }
-    .card.accent-reading { border-left: 3px solid var(--accent); }
-    .card.accent-want { border-left: 3px solid var(--gold); }
-    .card.accent-dnf { border-left: 3px solid var(--red); }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-    .title {
-      font-weight: 600;
-      font-size: 0.98rem;
-      line-height: 1.3;
-    }
-    .rating {
+    .panel-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
       color: var(--gold);
-      font-weight: 700;
-      font-size: 0.85rem;
-      white-space: nowrap;
-    }
-    .sub-info {
-      font-size: 0.83rem;
-      color: var(--muted);
-      line-height: 1.4;
-      margin-top: 4px;
-    }
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      align-items: center;
-    }
-    .tag {
-      font-size: 0.72rem;
-      padding: 2px 8px;
-      border-radius: 5px;
-      font-weight: 600;
-      background: #222938;
-      color: #cbd5e1;
-      line-height: 1.4;
-    }
-    .tag.st-read { background: #065f46; color: #a7f3d0; }
-    .tag.st-reading { background: #1e3a8a; color: #bfdbfe; }
-    .tag.st-want { background: #78350f; color: #fde68a; }
-    .tag.st-dnf { background: #7f1d1d; color: #fecaca; }
-    .tag.hl-badge { background: #4c1d95; color: #ddd6fe; }
-
-    /* Modal for Book Details & Highlights */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 8, 13, 0.84);
-      z-index: 100;
-      padding: 20px 14px;
-      overflow-y: auto;
-      align-items: flex-start;
-      justify-content: center;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: #141923;
-      border: 1px solid var(--border-hover);
-      border-radius: 12px;
-      width: 100%;
-      max-width: 740px;
-      padding: 22px;
-      margin: auto;
-      position: relative;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
-    }
-    .modal-close {
-      position: absolute;
-      top: 16px;
-      right: 18px;
-      background: #222938;
-      border: 1px solid var(--border);
-      color: var(--text);
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      font-size: 1.1rem;
-      cursor: pointer;
-    }
-    .modal-close:hover { background: #2d364a; }
-    .modal-title {
-      font-size: 1.35rem;
-      font-weight: 700;
-      line-height: 1.3;
-      padding-right: 40px;
-    }
-    .modal-author {
-      font-size: 0.95rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-    .modal-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin: 12px 0 16px;
-    }
-    .hl-header {
+      margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
     }
-    .hl-header h3 { font-size: 1rem; }
-    .modal-search {
-      padding: 7px 11px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 0.85rem;
-      width: 230px;
-      outline: none;
-    }
-    .modal-search:focus { border-color: var(--accent); }
-    .highlight-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-height: 58vh;
-      overflow-y: auto;
-      padding-right: 4px;
-    }
-    .highlight-item {
+    .reading-list { display: flex; flex-direction: column; gap: 8px; }
+    .reading-item {
       background: var(--bg);
       border: 1px solid var(--border);
       border-left: 3px solid var(--gold);
       border-radius: 8px;
-      padding: 12px 14px;
+      padding: 9px 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    .hl-loc {
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-    .hl-text {
-      font-size: 0.93rem;
-      line-height: 1.55;
+    .quote-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 12px;
+      font-size: 0.85rem;
+      line-height: 1.5;
       color: #e2e8f0;
     }
-    .empty {
-      grid-column: 1 / -1;
-      text-align: center;
+    .quote-source {
+      margin-top: 7px;
+      font-size: 0.76rem;
       color: var(--muted);
-      padding: 40px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
     }
+
+    .add-drawer {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .add-drawer.open { display: block; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-family: inherit;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .search-row input { flex: 1; min-width: 240px; }
+    .filter-selects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .pills { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 14px; }
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 11px;
+    }
+    .book-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .book-title { font-size: 0.98rem; font-weight: 700; margin-bottom: 3px; }
+    .book-meta { font-size: 0.78rem; color: var(--muted); }
+    .badges { display: flex; gap: 5px; flex-wrap: wrap; }
+    .badge {
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: #222938;
+      color: #cbd5e1;
+    }
+    .st-reading { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+    .st-read { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+    .st-want { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
+    .st-dnf { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+    .st-hl { background: rgba(139, 92, 246, 0.22); color: #ddd6fe; }
+
+    .card-actions {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid #202736;
+    }
+    .pick-banner {
+      display: none;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pick-banner.open { display: flex; }
   </style>
 </head>
 <body>
   <header>
-    <h1>Darius Book Collection Vault</h1>
-    <div class="meta" id="sync-meta">Loading catalog...</div>
+    <div>
+      <h1>Darius Book Collection Vault</h1>
+      <div class="meta-stats" id="vault-summary">Syncing library...</div>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-primary" id="toggle-add-btn">+ Add Book</button>
+      <button class="btn" id="pick-next-btn">Pick Next Read</button>
+      <label class="btn" style="cursor:pointer;">
+        Import CSV
+        <input type="file" id="csv-import-input" accept=".csv" style="display:none;" />
+      </label>
+      <button class="btn" id="reset-reconcile-btn">Reconcile Rules</button>
+      <button class="btn" id="export-json-btn">Export JSON</button>
+    </div>
   </header>
 
-  <div class="top-bar">
-    <input type="search" id="search" placeholder="Search title, author, topic, or inside your highlights..." />
-    <button class="pick-btn" id="random-btn">Pick Next Read</button>
-  </div>
-
-  <div class="dropdowns">
-    <select id="filter-topic">
-      <option value="">All Topics</option>
-    </select>
-    <select id="filter-category">
-      <option value="">Fiction & Non-Fiction</option>
-      <option value="Non-Fiction">Non-Fiction</option>
-      <option value="Fiction">Fiction</option>
-    </select>
-    <select id="filter-format">
-      <option value="">All Formats</option>
-    </select>
-    <select id="sort-by">
-      <option value="title">Sort: A – Z</option>
-      <option value="rating-desc">Sort: Highest Rated</option>
-      <option value="highlights-desc">Sort: Most Highlights</option>
-      <option value="pages-asc">Sort: Shortest Page Count</option>
-      <option value="year-desc">Sort: Newest Published</option>
-    </select>
-  </div>
-
-  <div class="pills">
-    <button class="pill active" data-preset="all">All (<span id="c-all">0</span>)</button>
-    <button class="pill" data-preset="Read">Read (<span id="c-read">0</span>)</button>
-    <button class="pill" data-preset="Currently Reading">Currently Reading (<span id="c-reading">0</span>)</button>
-    <button class="pill" data-preset="Want to Read">Want to Read (<span id="c-want">0</span>)</button>
-    <button class="pill" data-preset="highlights">Has Highlights (<span id="c-highlights">0</span>)</button>
-    <button class="pill" data-preset="Did Not Finish">DNF (<span id="c-dnf">0</span>)</button>
-  </div>
-
-  <div id="spotlight">
-    <button id="close-spotlight" title="Close">&times;</button>
-    <div class="eyebrow">Next Read Selection (Click to View Details)</div>
-    <div class="pick-title" id="pick-title"></div>
-    <div class="pick-meta" id="pick-meta"></div>
-  </div>
-
-  <div class="results-bar">
-    <span id="showing-count">Showing 0 books</span>
-    <button class="reset-btn" id="reset-btn">Reset Filters</button>
-  </div>
-
-  <div class="grid" id="grid"></div>
-
-  <!-- Book Highlights Modal -->
-  <div class="modal-backdrop" id="modal-backdrop">
-    <div class="modal" id="modal-box">
-      <button class="modal-close" id="modal-close" title="Close">&times;</button>
-      <div class="modal-title" id="m-title"></div>
-      <div class="modal-author" id="m-author"></div>
-      <div class="modal-meta" id="m-meta"></div>
-      <div class="hl-header">
-        <h3 id="m-hl-heading">Kindle Highlights</h3>
-        <input type="search" class="modal-search" id="modal-search" placeholder="Filter highlights..." />
-      </div>
-      <div class="highlight-list" id="m-highlights"></div>
+  <section class="add-drawer" id="add-drawer">
+    <div class="panel-title">
+      <span>Add Book to Vault</span>
+      <button class="btn-xs" id="close-add-btn">Close</button>
     </div>
+    <div class="form-grid">
+      <input type="text" id="new-title" placeholder="Title *" />
+      <input type="text" id="new-author" placeholder="Author *" />
+      <input type="text" id="new-topic" placeholder="Topic (e.g. History, Geopolitics)" />
+      <input type="number" id="new-pages" placeholder="Pages" />
+      <select id="new-format">
+        <option value="Kindle Edition">Kindle Edition</option>
+        <option value="Hardcover">Hardcover</option>
+        <option value="Paperback">Paperback</option>
+      </select>
+      <select id="new-status">
+        <option value="Want to Read">Want to Read</option>
+        <option value="Currently Reading">Currently Reading</option>
+        <option value="Read">Read</option>
+      </select>
+    </div>
+    <div style="margin-top:8px;">
+      <textarea id="new-highlight" rows="2" placeholder="Optional highlight or note..."></textarea>
+    </div>
+    <div style="margin-top:8px;display:flex;gap:8px;">
+      <button class="btn btn-primary" id="save-book-btn">Save to Vault</button>
+    </div>
+  </section>
+
+  <section class="pick-banner" id="pick-banner">
+    <div id="pick-result-text"></div>
+    <div style="display:flex;gap:6px;">
+      <button class="btn-xs" id="pick-again-btn">Roll Another</button>
+      <button class="btn-xs" id="pick-close-btn">Dismiss</button>
+    </div>
+  </section>
+
+  <section class="top-grid">
+    <div class="panel">
+      <div class="panel-title">
+        <span>Currently Reading</span>
+        <span id="reading-count-label">0 active</span>
+      </div>
+      <div class="reading-list" id="currently-reading-list"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">
+        <span>Highlight Spotlight</span>
+        <button class="btn-xs" id="next-highlight-btn">Shuffle Quote</button>
+      </div>
+      <div class="quote-box" id="highlight-spotlight"></div>
+    </div>
+  </section>
+
+  <div class="search-row">
+    <input type="text" id="search-input" placeholder="Search title, author, topic, or inside your highlights..." />
   </div>
+
+  <div class="filter-selects">
+    <select id="topic-filter"><option value="all">All Topics</option></select>
+    <select id="format-filter"><option value="all">All Formats</option></select>
+    <select id="sort-select">
+      <option value="az">Sort: A - Z</option>
+      <option value="highlights">Most Highlights</option>
+      <option value="pages-desc">Pages: High to Low</option>
+      <option value="pages-asc">Pages: Low to High</option>
+    </select>
+  </div>
+
+  <div class="pills" id="status-pills"></div>
+  <div class="books-grid" id="books-grid"></div>
 
   <script>
-    let allBooks = [];
-    let activePreset = "all";
-    let activeModalBook = null;
-    let lastRandomPick = null;
+    const STORAGE_KEY = "darius_book_vault_v4";
+    const ACTIVE_KEYS = [
+      "the invention of medicine",
+      "the second world war",
+      "hell is a very small place"
+    ];
 
-    function esc(str) {
-      if (str === null || str === undefined) return "";
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    async function init() {
-      try {
-        const res = await fetch("./catalog.json");
-        const data = await res.json();
-        allBooks = data.books || [];
-
-        document.getElementById("sync-meta").textContent =
-          `${data.stats.total} books • ${data.stats.total_pages_read.toLocaleString()} pages read • Synced ${data.updated_at}`;
-        document.getElementById("c-all").textContent = data.stats.total;
-        document.getElementById("c-read").textContent = data.stats.read;
-        document.getElementById("c-reading").textContent = data.stats.reading;
-        document.getElementById("c-want").textContent = data.stats.want_to_read;
-        document.getElementById("c-highlights").textContent = data.stats.with_highlights || 0;
-        document.getElementById("c-dnf").textContent = data.stats.dnf;
-
-        populateDropdowns();
-        render();
-      } catch (err) {
-        document.getElementById("sync-meta").textContent =
-          "Error loading catalog.json. Run build_book_catalog.py first.";
+    const STARTER_BOOKS = [
+      {
+        id: "act-1",
+        title: "The Invention of Medicine",
+        author: "Rich Cohen",
+        topic: "History & Science",
+        pages: 272,
+        format: "Kindle Edition",
+        status: "Currently Reading",
+        highlights: []
+      },
+      {
+        id: "act-2",
+        title: "The Second World War",
+        author: "Antony Beevor",
+        topic: "Military History",
+        pages: 863,
+        format: "Hardcover",
+        status: "Currently Reading",
+        highlights: []
+      },
+      {
+        id: "act-3",
+        title: "Hell Is a Very Small Place",
+        author: "Rhonda Copelon / Solitary Watch",
+        topic: "Justice & Society",
+        pages: 416,
+        format: "Kindle Edition",
+        status: "Currently Reading",
+        highlights: []
+      },
+      {
+        id: "wtr-1",
+        title: "1491: New Revelations of the Americas Before Columbus",
+        author: "Charles C. Mann",
+        topic: "American History",
+        pages: 563,
+        format: "Paperback",
+        status: "Want to Read",
+        highlights: []
+      },
+      {
+        id: "wtr-2",
+        title: "1776",
+        author: "David McCullough",
+        topic: "American History",
+        pages: 400,
+        format: "Kindle Edition",
+        status: "Want to Read",
+        highlights: []
+      },
+      {
+        id: "hl-1",
+        title: "Why Nations Fail",
+        author: "Acemoglu, Daron",
+        topic: "Economics & Institutions",
+        pages: 0,
+        format: "Kindle Edition",
+        status: "Read",
+        highlights: [
+          "Countries such as Great Britain and the United States became rich because their citizens overthrew the elites who controlled power and created a society where political rights were much more broadly distributed."
+        ]
       }
-    }
+    ];
 
-    function populateDropdowns() {
-      const topics = [...new Set(allBooks.map(b => b.topic).filter(Boolean))].sort();
-      const topicSel = document.getElementById("filter-topic");
-      topics.forEach(t => {
-        const opt = document.createElement("option");
-        opt.value = t;
-        opt.textContent = t;
-        topicSel.appendChild(opt);
-      });
+    function reconcileBooks(bookList, forceReconcile = false) {
+      return bookList.map(b => {
+        const tLow = (b.title || "").trim().toLowerCase();
+        const hls = Array.isArray(b.highlights) ? b.highlights : [];
+        let status = b.status;
 
-      const formats = [...new Set(allBooks.map(b => b.format).filter(Boolean))].sort();
-      const fmtSel = document.getElementById("filter-format");
-      formats.forEach(f => {
-        const opt = document.createElement("option");
-        opt.value = f;
-        opt.textContent = f;
-        fmtSel.appendChild(opt);
-      });
-    }
-
-    function getFiltered() {
-      const q = document.getElementById("search").value.toLowerCase().trim();
-      const topic = document.getElementById("filter-topic").value;
-      const category = document.getElementById("filter-category").value;
-      const format = document.getElementById("filter-format").value;
-      const sortBy = document.getElementById("sort-by").value;
-
-      const hasFilters = Boolean(
-        q || topic || category || format || activePreset !== "all" || sortBy !== "title"
-      );
-      document.getElementById("reset-btn").style.display = hasFilters ? "inline" : "none";
-
-      let filtered = allBooks.filter(b => {
-        if (activePreset === "highlights" && b.highlight_count === 0) return false;
-        if (activePreset !== "all" && activePreset !== "highlights" && b.status !== activePreset) return false;
-
-        if (topic && b.topic !== topic) return false;
-        if (category && b.category !== category) return false;
-        if (format && b.format !== format) return false;
-
-        if (q) {
-          const hlText = (b.highlights || []).map(h => h.text || "").join(" ");
-          const haystack = [
-            b.title,
-            b.author,
-            b.additional_authors,
-            b.topic,
-            b.format,
-            hlText
-          ].join(" ").toLowerCase();
-          if (!haystack.includes(q)) return false;
+        if (ACTIVE_KEYS.some(k => tLow.includes(k))) {
+          status = "Currently Reading";
+        } else if (forceReconcile || !b.manualStatus) {
+          status = hls.length > 0 ? "Read" : "Want to Read";
         }
-        return true;
+        return {
+          ...b,
+          status,
+          highlights: hls,
+          manualStatus: forceReconcile ? false : Boolean(b.manualStatus)
+        };
       });
-
-      filtered.sort((a, b) => {
-        if (sortBy === "rating-desc") return (b.rating || 0) - (a.rating || 0);
-        if (sortBy === "highlights-desc") return (b.highlight_count || 0) - (a.highlight_count || 0);
-        if (sortBy === "pages-asc") return (a.pages || 99999) - (b.pages || 99999);
-        if (sortBy === "year-desc") return (b.year || 0) - (a.year || 0);
-        return a.title.localeCompare(b.title);
-      });
-
-      return filtered;
     }
 
-    function renderCard(b) {
-      const ratingBadge = b.rating ? `<div class="rating">★ ${esc(b.rating)}</div>` : "";
-      const subParts = [];
-      if (b.author) subParts.push(esc(b.author));
-      if (b.pages) subParts.push(`${b.pages} pp.`);
-      if (b.year) subParts.push(b.year);
+    function loadBooks() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return reconcileBooks(JSON.parse(raw), false);
+      } catch (e) {}
+      return reconcileBooks(STARTER_BOOKS, false);
+    }
 
-      let statusCls = "st-want";
-      let accentCls = "accent-want";
-      if (b.status === "Read") { statusCls = "st-read"; accentCls = "accent-read"; }
-      else if (b.status === "Currently Reading") { statusCls = "st-reading"; accentCls = "accent-reading"; }
-      else if (b.status === "Did Not Finish") { statusCls = "st-dnf"; accentCls = "accent-dnf"; }
+    let state = {
+      books: loadBooks(),
+      statusFilter: "All",
+      topicFilter: "all",
+      formatFilter: "all",
+      sortBy: "az",
+      search: "",
+      highlightIdx: 0
+    };
 
-      const tags = [`<span class="tag ${statusCls}">${esc(b.status)}</span>`];
-      if (b.highlight_count > 0) {
-        tags.push(`<span class="tag hl-badge">Highlights (${b.highlight_count})</span>`);
-      }
-      if (b.topic) tags.push(`<span class="tag">${esc(b.topic)}</span>`);
-      if (b.format) tags.push(`<span class="tag">${esc(b.format)}</span>`);
+    function saveBooks() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.books));
+    }
 
-      return `
-        <div class="card ${accentCls}" onclick="openBookModal(${b.id})">
-          <div>
-            <div class="card-header">
-              <div class="title">${esc(b.title)}</div>
-              ${ratingBadge}
+    function setBookStatus(id, nextStatus) {
+      state.books = state.books.map(b =>
+        b.id === id ? { ...b, status: nextStatus, manualStatus: true } : b
+      );
+      saveBooks();
+      renderAll();
+    }
+
+    function getAllHighlights() {
+      const list = [];
+      state.books.forEach(b => {
+        (b.highlights || []).forEach(q => {
+          list.push({ quote: q, title: b.title, author: b.author });
+        });
+      });
+      return list;
+    }
+
+    function renderTopPanels() {
+      const reading = state.books.filter(b => b.status === "Currently Reading");
+      document.getElementById("reading-count-label").textContent = `${reading.length} active`;
+      const rList = document.getElementById("currently-reading-list");
+      rList.innerHTML = reading.length
+        ? reading.map(b => `
+            <div class="reading-item">
+              <div>
+                <div style="font-weight:700;font-size:0.9rem;">${b.title}</div>
+                <div style="font-size:0.76rem;color:var(--muted);">${b.author}${b.pages ? ` • ${b.pages} pp.` : ""}</div>
+              </div>
+              <div style="display:flex;gap:4px;">
+                <button class="btn-xs" onclick="setBookStatus('${b.id}', 'Read')">Mark Read</button>
+                <button class="btn-xs" onclick="setBookStatus('${b.id}', 'Want to Read')">Move to Want</button>
+              </div>
             </div>
-            <div class="sub-info">${subParts.join(" • ")}</div>
-          </div>
-          <div class="tags">${tags.join("")}</div>
+          `).join("")
+        : `<div class="book-meta">No books marked Currently Reading.</div>`;
+
+      const quotes = getAllHighlights();
+      const qBox = document.getElementById("highlight-spotlight");
+      if (!quotes.length) {
+        qBox.innerHTML = `<div class="book-meta">No saved highlights yet.</div>`;
+        return;
+      }
+      const item = quotes[state.highlightIdx % quotes.length];
+      qBox.innerHTML = `
+        <div>"${item.quote}"</div>
+        <div class="quote-source">
+          <span><strong>${item.title}</strong> — ${item.author}</span>
+          <span>${(state.highlightIdx % quotes.length) + 1} / ${quotes.length}</span>
         </div>
       `;
     }
 
-    function render() {
-      const list = getFiltered();
-      document.getElementById("showing-count").textContent = `Showing ${list.length} book${list.length === 1 ? "" : "s"}`;
-      const grid = document.getElementById("grid");
-      if (!list.length) {
-        grid.innerHTML = `<div class="empty">No books match your current filters.</div>`;
-        return;
-      }
-      grid.innerHTML = list.map(renderCard).join("");
+    function renderFiltersAndSummary() {
+      const total = state.books.length;
+      const readCount = state.books.filter(b => b.status === "Read").length;
+      const readingCount = state.books.filter(b => b.status === "Currently Reading").length;
+      const wantCount = state.books.filter(b => b.status === "Want to Read").length;
+      const dnfCount = state.books.filter(b => b.status === "DNF").length;
+      const hlBooksCount = state.books.filter(b => (b.highlights || []).length > 0).length;
+      const pagesRead = state.books
+        .filter(b => b.status === "Read")
+        .reduce((sum, b) => sum + (Number(b.pages) || 0), 0);
+
+      document.getElementById("vault-summary").textContent =
+        `${total} books • ${pagesRead.toLocaleString()} pages in Read shelf • ${hlBooksCount} with highlights`;
+
+      const pillDefs = [
+        ["All", `All (${total})`],
+        ["Currently Reading", `Currently Reading (${readingCount})`],
+        ["Read", `Read (${readCount})`],
+        ["Want to Read", `Want to Read (${wantCount})`],
+        ["Has Highlights", `Has Highlights (${hlBooksCount})`],
+        ["DNF", `DNF (${dnfCount})`]
+      ];
+      document.getElementById("status-pills").innerHTML = pillDefs.map(([key, label]) => `
+        <button class="pill ${state.statusFilter === key ? "active" : ""}" onclick="setStatusFilter('${key}')">${label}</button>
+      `).join("");
+
+      const topics = [...new Set(state.books.map(b => b.topic).filter(Boolean))].sort();
+      const formats = [...new Set(state.books.map(b => b.format).filter(Boolean))].sort();
+
+      document.getElementById("topic-filter").innerHTML = `<option value="all">All Topics</option>` + topics.map(t =>
+        `<option value="${t}" ${state.topicFilter === t ? "selected" : ""}>${t}</option>`
+      ).join("");
+
+      document.getElementById("format-filter").innerHTML = `<option value="all">All Formats</option>` + formats.map(f =>
+        `<option value="${f}" ${state.formatFilter === f ? "selected" : ""}>${f}</option>`
+      ).join("");
     }
 
-    function openBookModal(bookId) {
-      const b = allBooks.find(x => x.id === bookId);
-      if (!b) return;
-      activeModalBook = b;
-
-      document.getElementById("m-title").textContent = b.title;
-      const authors = [b.author, b.additional_authors].filter(Boolean).join(", ");
-      document.getElementById("m-author").textContent = authors ? `By ${authors}` : "";
-
-      const metaTags = [`<span class="tag">${esc(b.status)}</span>`];
-      if (b.rating) metaTags.push(`<span class="tag" style="color:#f59e0b">★ ${esc(b.rating)}</span>`);
-      if (b.category) metaTags.push(`<span class="tag">${esc(b.category)}</span>`);
-      if (b.topic) metaTags.push(`<span class="tag">${esc(b.topic)}</span>`);
-      if (b.format) metaTags.push(`<span class="tag">${esc(b.format)}</span>`);
-      if (b.pages) metaTags.push(`<span class="tag">${b.pages} pages</span>`);
-      if (b.year) metaTags.push(`<span class="tag">Published ${b.year}</span>`);
-      document.getElementById("m-meta").innerHTML = metaTags.join("");
-
-      document.getElementById("modal-search").value = "";
-      renderModalHighlights();
-      document.getElementById("modal-backdrop").classList.add("open");
+    function setStatusFilter(key) {
+      state.statusFilter = key;
+      renderAll();
     }
 
-    function renderModalHighlights() {
-      if (!activeModalBook) return;
-      const q = document.getElementById("modal-search").value.toLowerCase().trim();
-      const list = (activeModalBook.highlights || []).filter(h =>
-        !q || `${h.text || ""} ${h.page || ""} ${h.location || ""} ${h.added_on || ""}`.toLowerCase().includes(q)
-      );
+    function statusClass(status) {
+      if (status === "Currently Reading") return "st-reading";
+      if (status === "Read") return "st-read";
+      if (status === "DNF") return "st-dnf";
+      return "st-want";
+    }
 
-      document.getElementById("m-hl-heading").textContent =
-        `Kindle Highlights (${list.length})`;
-
-      const container = document.getElementById("m-highlights");
-      if (!list.length) {
-        container.innerHTML = `<div class="empty" style="padding:24px 0;">No highlights saved for this title yet.</div>`;
-        return;
-      }
-
-      container.innerHTML = list.map(h => {
-        const metaParts = [];
-        if (h.page) {
-          const pStr = String(h.page).trim();
-          metaParts.push(/^page/i.test(pStr) ? esc(pStr) : `Page ${esc(pStr)}`);
+    function renderGrid() {
+      const q = state.search.trim().toLowerCase();
+      let list = state.books.filter(b => {
+        const hlCount = (b.highlights || []).length;
+        if (state.statusFilter === "Has Highlights" && hlCount === 0) return false;
+        if (!["All", "Has Highlights"].includes(state.statusFilter) && b.status !== state.statusFilter) return false;
+        if (state.topicFilter !== "all" && b.topic !== state.topicFilter) return false;
+        if (state.formatFilter !== "all" && b.format !== state.formatFilter) return false;
+        if (q) {
+          const hay = `${b.title} ${b.author} ${b.topic} ${(b.highlights || []).join(" ")}`.toLowerCase();
+          if (!hay.includes(q)) return false;
         }
-        if (h.location) {
-          const lStr = String(h.location).trim();
-          metaParts.push(/^loc/i.test(lStr) ? esc(lStr) : `Location ${esc(lStr)}`);
-        }
-        if (h.added_on) metaParts.push(esc(h.added_on));
-
-        return `
-          <div class="highlight-item">
-            ${metaParts.length ? `<div class="hl-loc">${metaParts.join(" • ")}</div>` : ""}
-            <div class="hl-text">${esc(h.text)}</div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    document.getElementById("modal-close").addEventListener("click", () => {
-      document.getElementById("modal-backdrop").classList.remove("open");
-    });
-    document.getElementById("modal-backdrop").addEventListener("click", e => {
-      if (e.target.id === "modal-backdrop") {
-        document.getElementById("modal-backdrop").classList.remove("open");
-      }
-    });
-    document.addEventListener("keydown", e => {
-      if (e.key === "Escape") {
-        document.getElementById("modal-backdrop").classList.remove("open");
-      }
-    });
-    document.getElementById("modal-search").addEventListener("input", renderModalHighlights);
-
-    document.querySelectorAll(".pill").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        activePreset = btn.dataset.preset;
-        render();
+        return true;
       });
+
+      if (state.sortBy === "az") list.sort((a, b) => a.title.localeCompare(b.title));
+      if (state.sortBy === "highlights") list.sort((a, b) => (b.highlights || []).length - (a.highlights || []).length);
+      if (state.sortBy === "pages-desc") list.sort((a, b) => (Number(b.pages) || 0) - (Number(a.pages) || 0));
+      if (state.sortBy === "pages-asc") list.sort((a, b) => (Number(a.pages) || 0) - (Number(b.pages) || 0));
+
+      document.getElementById("books-grid").innerHTML = list.length
+        ? list.map(b => {
+            const hlCount = (b.highlights || []).length;
+            return `
+              <div class="book-card">
+                <div>
+                  <div class="book-title">${b.title}</div>
+                  <div class="book-meta">${b.author}${b.pages ? ` • ${b.pages} pp.` : ""}</div>
+                </div>
+                <div class="badges">
+                  <span class="badge ${statusClass(b.status)}">${b.status}</span>
+                  ${b.topic ? `<span class="badge">${b.topic}</span>` : ""}
+                  ${b.format ? `<span class="badge">${b.format}</span>` : ""}
+                  ${hlCount > 0 ? `<span class="badge st-hl">Highlights (${hlCount})</span>` : ""}
+                </div>
+                <div class="card-actions">
+                  ${["Currently Reading", "Read", "Want to Read", "DNF"].map(st => `
+                    <button class="btn-xs ${b.status === st ? "active" : ""}" onclick="setBookStatus('${b.id}', '${st}')">${st}</button>
+                  `).join("")}
+                </div>
+              </div>
+            `;
+          }).join("")
+        : `<div class="panel" style="grid-column:1/-1;text-align:center;color:var(--muted);">No books match your current filters.</div>`;
+    }
+
+    function pickNextRead() {
+      const candidates = state.books.filter(b => b.status === "Want to Read");
+      const banner = document.getElementById("pick-banner");
+      const textEl = document.getElementById("pick-result-text");
+      banner.classList.add("open");
+      if (!candidates.length) {
+        textEl.textContent = "No books left in Want to Read.";
+        return;
+      }
+      const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+      textEl.innerHTML = `<strong>Suggested Next Read:</strong> ${chosen.title} by <em>${chosen.author}</em> (${chosen.pages || "?"} pp. • ${chosen.topic || "General"})`;
+    }
+
+    function parseCsvLine(line) {
+      const res = [];
+      let cur = "", inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+          else inQuotes = !inQuotes;
+        } else if (ch === "," && !inQuotes) {
+          res.push(cur); cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      res.push(cur);
+      return res;
+    }
+
+    document.getElementById("csv-import-input").addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const lines = reader.result.split(/\r?\n/).filter(l => l.trim());
+        if (lines.length < 2) return;
+        const headers = parseCsvLine(lines[0]).map(h => h.trim());
+        const idx = name => headers.indexOf(name);
+        const imported = [];
+        for (let i = 1; i < lines.length; i++) {
+          const cols = parseCsvLine(lines[i]);
+          const title = (cols[idx("Title")] || "").trim();
+          if (!title) continue;
+          const author = (cols[idx("Author")] || "Unknown Author").trim();
+          const rawTopic = (cols[idx("Topics")] || "").trim();
+          const topic = (!rawTopic || rawTopic === "#REF!") ? "General" : rawTopic;
+          const rawPages = (cols[idx("Pages")] || "").trim();
+          const pages = Number(rawPages) || 0;
+          const format = (cols[idx("Format")] || "Kindle Edition").trim() || "Kindle Edition";
+          const existing = state.books.find(b => b.title.toLowerCase() === title.toLowerCase());
+          imported.push({
+            id: existing ? existing.id : "csv-" + i,
+            title,
+            author,
+            topic,
+            pages,
+            format,
+            status: existing ? existing.status : "Want to Read",
+            manualStatus: existing ? existing.manualStatus : false,
+            highlights: existing ? existing.highlights : []
+          });
+        }
+        state.books = reconcileBooks(imported, false);
+        saveBooks();
+        renderAll();
+      };
+      reader.readAsText(file);
     });
 
-    ["search", "filter-topic", "filter-category", "filter-format", "sort-by"].forEach(id => {
-      document.getElementById(id).addEventListener("input", render);
-      document.getElementById(id).addEventListener("change", render);
+    function renderAll() {
+      renderTopPanels();
+      renderFiltersAndSummary();
+      renderGrid();
+    }
+
+    document.getElementById("search-input").addEventListener("input", e => {
+      state.search = e.target.value;
+      renderGrid();
+    });
+    document.getElementById("topic-filter").addEventListener("change", e => {
+      state.topicFilter = e.target.value;
+      renderGrid();
+    });
+    document.getElementById("format-filter").addEventListener("change", e => {
+      state.formatFilter = e.target.value;
+      renderGrid();
+    });
+    document.getElementById("sort-select").addEventListener("change", e => {
+      state.sortBy = e.target.value;
+      renderGrid();
+    });
+    document.getElementById("next-highlight-btn").addEventListener("click", () => {
+      state.highlightIdx += 1;
+      renderTopPanels();
+    });
+    document.getElementById("pick-next-btn").addEventListener("click", pickNextRead);
+    document.getElementById("pick-again-btn").addEventListener("click", pickNextRead);
+    document.getElementById("pick-close-btn").addEventListener("click", () => {
+      document.getElementById("pick-banner").classList.remove("open");
     });
 
-    document.getElementById("reset-btn").addEventListener("click", () => {
-      document.getElementById("search").value = "";
-      document.getElementById("filter-topic").value = "";
-      document.getElementById("filter-category").value = "";
-      document.getElementById("filter-format").value = "";
-      document.getElementById("sort-by").value = "title";
-      document.querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
-      document.querySelector('.pill[data-preset="all"]').classList.add("active");
-      activePreset = "all";
-      render();
+    document.getElementById("reset-reconcile-btn").addEventListener("click", () => {
+      state.books = reconcileBooks(state.books, true);
+      saveBooks();
+      renderAll();
     });
 
-    document.getElementById("random-btn").addEventListener("click", () => {
-      const pool = getFiltered();
-      if (!pool.length) return;
-      const pick = pool[Math.floor(Math.random() * pool.length)];
-      lastRandomPick = pick;
-      document.getElementById("pick-title").textContent = pick.title;
-      document.getElementById("pick-meta").textContent =
-        `${pick.author || "Unknown Author"} • ${pick.topic || pick.category || ""} • ${pick.pages ? pick.pages + " pp." : pick.status}`;
-      document.getElementById("spotlight").style.display = "block";
+    document.getElementById("toggle-add-btn").addEventListener("click", () => {
+      document.getElementById("add-drawer").classList.toggle("open");
+    });
+    document.getElementById("close-add-btn").addEventListener("click", () => {
+      document.getElementById("add-drawer").classList.remove("open");
+    });
+    document.getElementById("save-book-btn").addEventListener("click", () => {
+      const title = document.getElementById("new-title").value.trim();
+      const author = document.getElementById("new-author").value.trim();
+      if (!title || !author) return;
+      const topic = document.getElementById("new-topic").value.trim() || "General";
+      const pages = Number(document.getElementById("new-pages").value) || 0;
+      const format = document.getElementById("new-format").value;
+      const status = document.getElementById("new-status").value;
+      const hlRaw = document.getElementById("new-highlight").value.trim();
+      const highlights = hlRaw ? [hlRaw] : [];
+
+      state.books.unshift({
+        id: "b_" + Date.now(),
+        title,
+        author,
+        topic,
+        pages,
+        format,
+        status,
+        manualStatus: true,
+        highlights
+      });
+      saveBooks();
+      ["new-title", "new-author", "new-topic", "new-pages", "new-highlight"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      document.getElementById("add-drawer").classList.remove("open");
+      renderAll();
     });
 
-    document.getElementById("spotlight").addEventListener("click", e => {
-      if (e.target.id === "close-spotlight") return;
-      if (lastRandomPick) openBookModal(lastRandomPick.id);
+    document.getElementById("export-json-btn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state.books, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "darius-book-vault.json";
+      a.click();
+      URL.revokeObjectURL(url);
     });
 
-    document.getElementById("close-spotlight").addEventListener("click", () => {
-      document.getElementById("spotlight").style.display = "none";
-    });
-
-    init();
+    renderAll();
   </script>
 </body>
 </html>
