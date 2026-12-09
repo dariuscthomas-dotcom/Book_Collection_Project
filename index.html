@@ -8,7 +8,6 @@
     :root {
       --bg: #0d1015;
       --surface: #161b24;
-      --surface-alt: #1b222e;
       --surface-hover: #1f2837;
       --border: #283040;
       --text: #f1f5f9;
@@ -78,6 +77,29 @@
       color: #fff;
     }
 
+    /* Mode Tabs */
+    .mode-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .mode-tab {
+      padding: 8px 15px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mode-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Top Grid: Currently Reading & Smart Next Read */
     .top-grid {
       display: grid;
       grid-template-columns: 1.25fr 1fr;
@@ -117,25 +139,30 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-    .quote-box {
+
+    .picker-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+    @media (max-width: 520px) {
+      .picker-controls { grid-template-columns: 1fr; }
+    }
+    .pick-output {
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 11px 12px;
-      font-size: 0.85rem;
-      line-height: 1.5;
-      color: #e2e8f0;
-    }
-    .quote-source {
-      margin-top: 7px;
-      font-size: 0.76rem;
-      color: var(--muted);
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      min-height: 62px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+      flex-direction: column;
+      justify-content: center;
     }
 
+    /* Add Book Drawer */
     .add-drawer {
       display: none;
       background: var(--surface);
@@ -162,6 +189,7 @@
       font-family: inherit;
     }
 
+    /* Search & Filters */
     .search-row {
       display: flex;
       gap: 10px;
@@ -171,7 +199,7 @@
     .search-row input { flex: 1; min-width: 240px; }
     .filter-selects {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 8px;
       margin-bottom: 12px;
     }
@@ -192,6 +220,7 @@
       border-color: var(--text);
     }
 
+    /* Simpler Book Cards */
     .books-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -205,11 +234,14 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 9px;
+      transition: border-color 0.15s ease;
     }
-    .book-title { font-size: 0.98rem; font-weight: 700; margin-bottom: 3px; }
+    .book-card:hover { border-color: #3b465c; }
+    .book-card.clickable { cursor: pointer; }
+    .book-title { font-size: 0.96rem; font-weight: 700; line-height: 1.35; margin-bottom: 3px; }
     .book-meta { font-size: 0.78rem; color: var(--muted); }
-    .badges { display: flex; gap: 5px; flex-wrap: wrap; }
+    .badges { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
     .badge {
       padding: 2px 7px;
       border-radius: 5px;
@@ -222,48 +254,150 @@
     .st-read { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
     .st-want { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
     .st-dnf { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
-    .st-hl { background: rgba(139, 92, 246, 0.22); color: #ddd6fe; }
+    .st-hl { background: rgba(139, 92, 246, 0.24); color: #ddd6fe; }
 
-    .card-actions {
+    .card-footer {
       display: flex;
-      gap: 4px;
-      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
       padding-top: 8px;
       border-top: 1px solid #202736;
     }
-    .pick-banner {
-      display: none;
-      background: rgba(59, 130, 246, 0.12);
-      border: 1px solid var(--accent);
+    .status-select {
+      width: auto;
+      padding: 3px 7px;
+      font-size: 0.73rem;
+      border-radius: 5px;
+      background: var(--bg);
+      color: var(--muted);
+    }
+
+    /* Dedicated Highlight Reader */
+    .reader-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .reader-layout { grid-template-columns: 1fr; }
+    }
+    .reader-sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
+      padding: 10px;
+      max-height: 72vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .reader-book-btn {
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 6px;
     }
-    .pick-banner.open { display: flex; }
+    .reader-book-btn:hover { background: var(--surface-hover); }
+    .reader-book-btn.active {
+      background: rgba(59, 130, 246, 0.16);
+      border-color: var(--accent);
+      color: #93c5fd;
+      font-weight: 700;
+    }
+    .quote-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .quote-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--purple);
+      border-radius: 9px;
+      padding: 14px 16px;
+      font-size: 0.92rem;
+      line-height: 1.58;
+      color: #e2e8f0;
+    }
+    .quote-card-meta {
+      margin-top: 8px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Modal for Clicking Any Book */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 13, 0.82);
+      z-index: 50;
+      padding: 24px 14px;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; justify-content: center; align-items: flex-start; }
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-width: 760px;
+      width: 100%;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .modal-quotes {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 65vh;
+      overflow-y: auto;
+    }
   </style>
 </head>
 <body>
   <header>
     <div>
       <h1>Darius Book Collection Vault</h1>
-      <div class="meta-stats" id="vault-summary">Syncing library...</div>
+      <div class="meta-stats" id="vault-summary">Loading catalog.json...</div>
     </div>
     <div class="header-actions">
       <button class="btn btn-primary" id="toggle-add-btn">+ Add Book</button>
-      <button class="btn" id="pick-next-btn">Pick Next Read</button>
-      <label class="btn" style="cursor:pointer;">
-        Import CSV
-        <input type="file" id="csv-import-input" accept=".csv" style="display:none;" />
-      </label>
-      <button class="btn" id="reset-reconcile-btn">Reconcile Rules</button>
+      <button class="btn" id="sync-catalog-btn">Reset to catalog.json</button>
       <button class="btn" id="export-json-btn">Export JSON</button>
     </div>
   </header>
 
+  <nav class="mode-tabs">
+    <button class="mode-tab active" data-view="library">Library Grid</button>
+    <button class="mode-tab" data-view="reader">Highlight Reader</button>
+  </nav>
+
+  <!-- Add Book Drawer -->
   <section class="add-drawer" id="add-drawer">
     <div class="panel-title">
       <span>Add Book to Vault</span>
@@ -272,7 +406,7 @@
     <div class="form-grid">
       <input type="text" id="new-title" placeholder="Title *" />
       <input type="text" id="new-author" placeholder="Author *" />
-      <input type="text" id="new-topic" placeholder="Topic (e.g. History, Geopolitics)" />
+      <input type="text" id="new-topic" placeholder="Topic (e.g. American History)" />
       <input type="number" id="new-pages" placeholder="Pages" />
       <select id="new-format">
         <option value="Kindle Edition">Kindle Edition</option>
@@ -288,128 +422,109 @@
     <div style="margin-top:8px;">
       <textarea id="new-highlight" rows="2" placeholder="Optional highlight or note..."></textarea>
     </div>
-    <div style="margin-top:8px;display:flex;gap:8px;">
+    <div style="margin-top:8px;">
       <button class="btn btn-primary" id="save-book-btn">Save to Vault</button>
     </div>
   </section>
 
-  <section class="pick-banner" id="pick-banner">
-    <div id="pick-result-text"></div>
-    <div style="display:flex;gap:6px;">
-      <button class="btn-xs" id="pick-again-btn">Roll Another</button>
-      <button class="btn-xs" id="pick-close-btn">Dismiss</button>
-    </div>
-  </section>
-
-  <section class="top-grid">
-    <div class="panel">
-      <div class="panel-title">
-        <span>Currently Reading</span>
-        <span id="reading-count-label">0 active</span>
+  <!-- VIEW 1: LIBRARY GRID -->
+  <main id="view-library">
+    <section class="top-grid">
+      <div class="panel">
+        <div class="panel-title">
+          <span>Currently Reading</span>
+          <span id="reading-count-label">0 active</span>
+        </div>
+        <div class="reading-list" id="currently-reading-list"></div>
       </div>
-      <div class="reading-list" id="currently-reading-list"></div>
-    </div>
-    <div class="panel">
-      <div class="panel-title">
-        <span>Highlight Spotlight</span>
-        <button class="btn-xs" id="next-highlight-btn">Shuffle Quote</button>
+
+      <div class="panel">
+        <div class="panel-title">
+          <span>Smart Pick Next Read</span>
+          <span style="color:var(--muted);font-weight:600;text-transform:none;">Want to Read pool</span>
+        </div>
+        <div class="picker-controls">
+          <select id="pick-topic"><option value="all">Any Topic</option></select>
+          <select id="pick-length">
+            <option value="all">Any Length</option>
+            <option value="short">Quick (&lt; 250 pp.)</option>
+            <option value="medium">Standard (250–450 pp.)</option>
+            <option value="long">Deep Dive (450+ pp.)</option>
+          </select>
+          <button class="btn btn-primary" id="pick-roll-btn">Pick</button>
+        </div>
+        <div class="pick-output" id="pick-output">
+          <span style="color:var(--muted);">Choose a topic or length filter and click Pick.</span>
+        </div>
       </div>
-      <div class="quote-box" id="highlight-spotlight"></div>
+    </section>
+
+    <div class="search-row">
+      <input type="text" id="search-input" placeholder="Search title, author, topic, or inside highlights..." />
     </div>
-  </section>
 
-  <div class="search-row">
-    <input type="text" id="search-input" placeholder="Search title, author, topic, or inside your highlights..." />
+    <div class="filter-selects">
+      <select id="topic-filter"><option value="all">All Topics</option></select>
+      <select id="format-filter"><option value="all">All Formats</option></select>
+      <select id="sort-select">
+        <option value="az">Sort: A – Z</option>
+        <option value="highlights">Most Highlights</option>
+        <option value="pages-desc">Pages: High to Low</option>
+        <option value="pages-asc">Pages: Low to High</option>
+      </select>
+    </div>
+
+    <div class="pills" id="status-pills"></div>
+    <div class="books-grid" id="books-grid"></div>
+  </main>
+
+  <!-- VIEW 2: DEDICATED HIGHLIGHT READER -->
+  <main id="view-reader" style="display:none;">
+    <div class="search-row">
+      <input type="text" id="reader-search" placeholder="Filter highlights by keyword or book title..." />
+      <button class="btn" id="reader-shuffle-btn">Random Quote</button>
+    </div>
+    <div class="reader-layout">
+      <aside class="reader-sidebar" id="reader-sidebar"></aside>
+      <section class="quote-feed" id="reader-feed"></section>
+    </div>
+  </main>
+
+  <!-- BOOK HIGHLIGHTS MODAL -->
+  <div class="modal-backdrop" id="book-modal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h2 id="modal-title" style="font-size:1.15rem;margin-bottom:3px;"></h2>
+          <div id="modal-sub" class="meta-stats"></div>
+        </div>
+        <button class="btn-xs" id="modal-close-btn">Close</button>
+      </div>
+      <div class="modal-quotes" id="modal-quotes"></div>
+    </div>
   </div>
-
-  <div class="filter-selects">
-    <select id="topic-filter"><option value="all">All Topics</option></select>
-    <select id="format-filter"><option value="all">All Formats</option></select>
-    <select id="sort-select">
-      <option value="az">Sort: A - Z</option>
-      <option value="highlights">Most Highlights</option>
-      <option value="pages-desc">Pages: High to Low</option>
-      <option value="pages-asc">Pages: Low to High</option>
-    </select>
-  </div>
-
-  <div class="pills" id="status-pills"></div>
-  <div class="books-grid" id="books-grid"></div>
 
   <script>
-    const STORAGE_KEY = "darius_book_vault_v4";
+    const STORAGE_KEY = "darius_book_vault_catalog_v1";
     const ACTIVE_KEYS = [
       "the invention of medicine",
       "the second world war",
       "hell is a very small place"
     ];
 
-    const STARTER_BOOKS = [
-      {
-        id: "act-1",
-        title: "The Invention of Medicine",
-        author: "Rich Cohen",
-        topic: "History & Science",
-        pages: 272,
-        format: "Kindle Edition",
-        status: "Currently Reading",
-        highlights: []
-      },
-      {
-        id: "act-2",
-        title: "The Second World War",
-        author: "Antony Beevor",
-        topic: "Military History",
-        pages: 863,
-        format: "Hardcover",
-        status: "Currently Reading",
-        highlights: []
-      },
-      {
-        id: "act-3",
-        title: "Hell Is a Very Small Place",
-        author: "Rhonda Copelon / Solitary Watch",
-        topic: "Justice & Society",
-        pages: 416,
-        format: "Kindle Edition",
-        status: "Currently Reading",
-        highlights: []
-      },
-      {
-        id: "wtr-1",
-        title: "1491: New Revelations of the Americas Before Columbus",
-        author: "Charles C. Mann",
-        topic: "American History",
-        pages: 563,
-        format: "Paperback",
-        status: "Want to Read",
-        highlights: []
-      },
-      {
-        id: "wtr-2",
-        title: "1776",
-        author: "David McCullough",
-        topic: "American History",
-        pages: 400,
-        format: "Kindle Edition",
-        status: "Want to Read",
-        highlights: []
-      },
-      {
-        id: "hl-1",
-        title: "Why Nations Fail",
-        author: "Acemoglu, Daron",
-        topic: "Economics & Institutions",
-        pages: 0,
-        format: "Kindle Edition",
-        status: "Read",
-        highlights: [
-          "Countries such as Great Britain and the United States became rich because their citizens overthrew the elites who controlled power and created a society where political rights were much more broadly distributed."
-        ]
-      }
-    ];
+    let state = {
+      view: "library",
+      books: [],
+      statusFilter: "All",
+      topicFilter: "all",
+      formatFilter: "all",
+      sortBy: "az",
+      search: "",
+      readerBookId: "all",
+      readerSearch: ""
+    };
 
-    function reconcileBooks(bookList, forceReconcile = false) {
+    function applyReconcileRules(bookList) {
       return bookList.map(b => {
         const tLow = (b.title || "").trim().toLowerCase();
         const hls = Array.isArray(b.highlights) ? b.highlights : [];
@@ -417,63 +532,92 @@
 
         if (ACTIVE_KEYS.some(k => tLow.includes(k))) {
           status = "Currently Reading";
-        } else if (forceReconcile || !b.manualStatus) {
+        } else if (!b.manualStatus) {
           status = hls.length > 0 ? "Read" : "Want to Read";
         }
         return {
           ...b,
           status,
           highlights: hls,
-          manualStatus: forceReconcile ? false : Boolean(b.manualStatus)
+          highlight_count: hls.length
         };
       });
     }
-
-    function loadBooks() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return reconcileBooks(JSON.parse(raw), false);
-      } catch (e) {}
-      return reconcileBooks(STARTER_BOOKS, false);
-    }
-
-    let state = {
-      books: loadBooks(),
-      statusFilter: "All",
-      topicFilter: "all",
-      formatFilter: "all",
-      sortBy: "az",
-      search: "",
-      highlightIdx: 0
-    };
 
     function saveBooks() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state.books));
     }
 
+    async function initCatalog(forceReset = false) {
+      try {
+        const res = await fetch("./catalog.json?t=" + Date.now());
+        if (!res.ok) throw new Error("catalog.json not found");
+        const data = await res.json();
+        const catalogBooks = applyReconcileRules(data.books || []);
+
+        if (!forceReset) {
+          const cachedRaw = localStorage.getItem(STORAGE_KEY);
+          if (cachedRaw) {
+            const cached = JSON.parse(cachedRaw);
+            const manualMap = new Map(
+              cached.filter(x => x.manualStatus).map(x => [String(x.id), x.status])
+            );
+            const customAdded = cached.filter(x => String(x.id).startsWith("custom_"));
+            state.books = [
+              ...customAdded,
+              ...catalogBooks.map(b => {
+                const override = manualMap.get(String(b.id));
+                return override ? { ...b, status: override, manualStatus: true } : b;
+              })
+            ];
+            saveBooks();
+            renderAll();
+            return;
+          }
+        }
+
+        state.books = catalogBooks;
+        saveBooks();
+        renderAll();
+      } catch (e) {
+        const cachedRaw = localStorage.getItem(STORAGE_KEY);
+        state.books = cachedRaw ? JSON.parse(cachedRaw) : [];
+        renderAll();
+      }
+    }
+
     function setBookStatus(id, nextStatus) {
       state.books = state.books.map(b =>
-        b.id === id ? { ...b, status: nextStatus, manualStatus: true } : b
+        String(b.id) === String(id) ? { ...b, status: nextStatus, manualStatus: true } : b
       );
       saveBooks();
       renderAll();
     }
 
-    function getAllHighlights() {
-      const list = [];
-      state.books.forEach(b => {
-        (b.highlights || []).forEach(q => {
-          list.push({ quote: q, title: b.title, author: b.author });
-        });
-      });
-      return list;
+    function openBookModal(id) {
+      const book = state.books.find(b => String(b.id) === String(id));
+      if (!book) return;
+      document.getElementById("modal-title").textContent = book.title;
+      document.getElementById("modal-sub").textContent =
+        `${book.author}${book.pages ? ` • ${book.pages} pp.` : ""} • ${book.topic || "General"} • ${book.highlights.length} highlights`;
+
+      const qWrap = document.getElementById("modal-quotes");
+      qWrap.innerHTML = book.highlights.length
+        ? book.highlights.map((q, idx) => `
+            <div class="quote-card">
+              <div>"${q}"</div>
+              <div class="quote-card-meta"><span>Highlight #${idx + 1}</span></div>
+            </div>
+          `).join("")
+        : `<div class="book-meta" style="padding:12px 0;">No highlights saved for this title.</div>`;
+
+      document.getElementById("book-modal").classList.add("open");
     }
 
     function renderTopPanels() {
       const reading = state.books.filter(b => b.status === "Currently Reading");
       document.getElementById("reading-count-label").textContent = `${reading.length} active`;
-      const rList = document.getElementById("currently-reading-list");
-      rList.innerHTML = reading.length
+      document.getElementById("currently-reading-list").innerHTML = reading.length
         ? reading.map(b => `
             <div class="reading-item">
               <div>
@@ -481,25 +625,51 @@
                 <div style="font-size:0.76rem;color:var(--muted);">${b.author}${b.pages ? ` • ${b.pages} pp.` : ""}</div>
               </div>
               <div style="display:flex;gap:4px;">
+                ${b.highlights.length ? `<button class="btn-xs" onclick="openBookModal('${b.id}')">Highlights (${b.highlights.length})</button>` : ""}
                 <button class="btn-xs" onclick="setBookStatus('${b.id}', 'Read')">Mark Read</button>
-                <button class="btn-xs" onclick="setBookStatus('${b.id}', 'Want to Read')">Move to Want</button>
+                <button class="btn-xs" onclick="setBookStatus('${b.id}', 'Want to Read')">Pause</button>
               </div>
             </div>
           `).join("")
-        : `<div class="book-meta">No books marked Currently Reading.</div>`;
+        : `<div class="book-meta">No books currently marked active.</div>`;
 
-      const quotes = getAllHighlights();
-      const qBox = document.getElementById("highlight-spotlight");
-      if (!quotes.length) {
-        qBox.innerHTML = `<div class="book-meta">No saved highlights yet.</div>`;
+      const wantTopics = [...new Set(
+        state.books.filter(b => b.status === "Want to Read" && b.topic).map(b => b.topic)
+      )].sort();
+      const pickSel = document.getElementById("pick-topic");
+      const prev = pickSel.value;
+      pickSel.innerHTML = `<option value="all">Any Topic</option>` + wantTopics.map(t =>
+        `<option value="${t}" ${prev === t ? "selected" : ""}>${t}</option>`
+      ).join("");
+    }
+
+    function rollNextRead() {
+      const topic = document.getElementById("pick-topic").value;
+      const len = document.getElementById("pick-length").value;
+
+      const pool = state.books.filter(b => {
+        if (b.status !== "Want to Read") return false;
+        if (topic !== "all" && b.topic !== topic) return false;
+        const p = Number(b.pages) || 0;
+        if (len === "short" && (p === 0 || p >= 250)) return false;
+        if (len === "medium" && (p < 250 || p > 450)) return false;
+        if (len === "long" && p <= 450) return false;
+        return true;
+      });
+
+      const out = document.getElementById("pick-output");
+      if (!pool.length) {
+        out.innerHTML = `<span style="color:var(--muted);">No Want-to-Read books match that topic and length filter.</span>`;
         return;
       }
-      const item = quotes[state.highlightIdx % quotes.length];
-      qBox.innerHTML = `
-        <div>"${item.quote}"</div>
-        <div class="quote-source">
-          <span><strong>${item.title}</strong> — ${item.author}</span>
-          <span>${(state.highlightIdx % quotes.length) + 1} / ${quotes.length}</span>
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      out.innerHTML = `
+        <div style="font-weight:700;color:#93c5fd;">${pick.title}</div>
+        <div style="font-size:0.78rem;color:var(--muted);margin-top:2px;">
+          ${pick.author} • ${pick.pages ? `${pick.pages} pp.` : "Pages unknown"} • ${pick.topic || "General"}
+        </div>
+        <div style="margin-top:6px;">
+          <button class="btn-xs" onclick="setBookStatus('${pick.id}', 'Currently Reading')">Start Reading Now</button>
         </div>
       `;
     }
@@ -509,25 +679,27 @@
       const readCount = state.books.filter(b => b.status === "Read").length;
       const readingCount = state.books.filter(b => b.status === "Currently Reading").length;
       const wantCount = state.books.filter(b => b.status === "Want to Read").length;
-      const dnfCount = state.books.filter(b => b.status === "DNF").length;
-      const hlBooksCount = state.books.filter(b => (b.highlights || []).length > 0).length;
+      const dnfCount = state.books.filter(b => b.status === "Did Not Finish" || b.status === "DNF").length;
+      const hlBooks = state.books.filter(b => b.highlights.length > 0).length;
+      const totalQuotes = state.books.reduce((s, b) => s + b.highlights.length, 0);
       const pagesRead = state.books
         .filter(b => b.status === "Read")
-        .reduce((sum, b) => sum + (Number(b.pages) || 0), 0);
+        .reduce((s, b) => s + (Number(b.pages) || 0), 0);
 
       document.getElementById("vault-summary").textContent =
-        `${total} books • ${pagesRead.toLocaleString()} pages in Read shelf • ${hlBooksCount} with highlights`;
+        `${total} books • ${pagesRead.toLocaleString()} pages read • ${hlBooks} books with highlights (${totalQuotes.toLocaleString()} quotes)`;
 
-      const pillDefs = [
+      const pills = [
         ["All", `All (${total})`],
         ["Currently Reading", `Currently Reading (${readingCount})`],
         ["Read", `Read (${readCount})`],
         ["Want to Read", `Want to Read (${wantCount})`],
-        ["Has Highlights", `Has Highlights (${hlBooksCount})`],
-        ["DNF", `DNF (${dnfCount})`]
+        ["Has Highlights", `Has Highlights (${hlBooks})`]
       ];
-      document.getElementById("status-pills").innerHTML = pillDefs.map(([key, label]) => `
-        <button class="pill ${state.statusFilter === key ? "active" : ""}" onclick="setStatusFilter('${key}')">${label}</button>
+      if (dnfCount > 0) pills.push(["Did Not Finish", `DNF (${dnfCount})`]);
+
+      document.getElementById("status-pills").innerHTML = pills.map(([k, lbl]) => `
+        <button class="pill ${state.statusFilter === k ? "active" : ""}" onclick="setStatusFilter('${k}')">${lbl}</button>
       `).join("");
 
       const topics = [...new Set(state.books.map(b => b.topic).filter(Boolean))].sort();
@@ -542,171 +714,161 @@
       ).join("");
     }
 
-    function setStatusFilter(key) {
-      state.statusFilter = key;
+    function setStatusFilter(k) {
+      state.statusFilter = k;
       renderAll();
     }
 
-    function statusClass(status) {
-      if (status === "Currently Reading") return "st-reading";
-      if (status === "Read") return "st-read";
-      if (status === "DNF") return "st-dnf";
+    function statusBadgeClass(st) {
+      if (st === "Currently Reading") return "st-reading";
+      if (st === "Read") return "st-read";
+      if (st === "Did Not Finish" || st === "DNF") return "st-dnf";
       return "st-want";
     }
 
     function renderGrid() {
       const q = state.search.trim().toLowerCase();
       let list = state.books.filter(b => {
-        const hlCount = (b.highlights || []).length;
-        if (state.statusFilter === "Has Highlights" && hlCount === 0) return false;
+        if (state.statusFilter === "Has Highlights" && b.highlights.length === 0) return false;
         if (!["All", "Has Highlights"].includes(state.statusFilter) && b.status !== state.statusFilter) return false;
         if (state.topicFilter !== "all" && b.topic !== state.topicFilter) return false;
         if (state.formatFilter !== "all" && b.format !== state.formatFilter) return false;
         if (q) {
-          const hay = `${b.title} ${b.author} ${b.topic} ${(b.highlights || []).join(" ")}`.toLowerCase();
+          const hay = `${b.title} ${b.author} ${b.topic} ${b.highlights.join(" ")}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       });
 
       if (state.sortBy === "az") list.sort((a, b) => a.title.localeCompare(b.title));
-      if (state.sortBy === "highlights") list.sort((a, b) => (b.highlights || []).length - (a.highlights || []).length);
+      if (state.sortBy === "highlights") list.sort((a, b) => b.highlights.length - a.highlights.length);
       if (state.sortBy === "pages-desc") list.sort((a, b) => (Number(b.pages) || 0) - (Number(a.pages) || 0));
       if (state.sortBy === "pages-asc") list.sort((a, b) => (Number(a.pages) || 0) - (Number(b.pages) || 0));
 
       document.getElementById("books-grid").innerHTML = list.length
         ? list.map(b => {
-            const hlCount = (b.highlights || []).length;
+            const hlCount = b.highlights.length;
             return `
-              <div class="book-card">
+              <div class="book-card ${hlCount ? "clickable" : ""}" onclick="if(!event.target.closest('select,button')) openBookModal('${b.id}')">
                 <div>
                   <div class="book-title">${b.title}</div>
                   <div class="book-meta">${b.author}${b.pages ? ` • ${b.pages} pp.` : ""}</div>
                 </div>
                 <div class="badges">
-                  <span class="badge ${statusClass(b.status)}">${b.status}</span>
+                  <span class="badge ${statusBadgeClass(b.status)}">${b.status}</span>
                   ${b.topic ? `<span class="badge">${b.topic}</span>` : ""}
-                  ${b.format ? `<span class="badge">${b.format}</span>` : ""}
                   ${hlCount > 0 ? `<span class="badge st-hl">Highlights (${hlCount})</span>` : ""}
                 </div>
-                <div class="card-actions">
-                  ${["Currently Reading", "Read", "Want to Read", "DNF"].map(st => `
-                    <button class="btn-xs ${b.status === st ? "active" : ""}" onclick="setBookStatus('${b.id}', '${st}')">${st}</button>
-                  `).join("")}
+                <div class="card-footer">
+                  <select class="status-select" onchange="setBookStatus('${b.id}', this.value)">
+                    ${["Currently Reading", "Read", "Want to Read", "Did Not Finish"].map(opt =>
+                      `<option value="${opt}" ${b.status === opt ? "selected" : ""}>${opt}</option>`
+                    ).join("")}
+                  </select>
+                  ${hlCount > 0 ? `<button class="btn-xs" onclick="openBookModal('${b.id}')">Read Highlights</button>` : ""}
                 </div>
               </div>
             `;
           }).join("")
-        : `<div class="panel" style="grid-column:1/-1;text-align:center;color:var(--muted);">No books match your current filters.</div>`;
+        : `<div class="panel" style="grid-column:1/-1;text-align:center;color:var(--muted);">No books match your filters.</div>`;
     }
 
-    function pickNextRead() {
-      const candidates = state.books.filter(b => b.status === "Want to Read");
-      const banner = document.getElementById("pick-banner");
-      const textEl = document.getElementById("pick-result-text");
-      banner.classList.add("open");
-      if (!candidates.length) {
-        textEl.textContent = "No books left in Want to Read.";
-        return;
-      }
-      const chosen = candidates[Math.floor(Math.random() * candidates.length)];
-      textEl.innerHTML = `<strong>Suggested Next Read:</strong> ${chosen.title} by <em>${chosen.author}</em> (${chosen.pages || "?"} pp. • ${chosen.topic || "General"})`;
+    function renderHighlightReader() {
+      const booksWithHl = state.books
+        .filter(b => b.highlights.length > 0)
+        .sort((a, b) => a.title.localeCompare(b.title));
+
+      const sidebar = document.getElementById("reader-sidebar");
+      sidebar.innerHTML =
+        `<button class="reader-book-btn ${state.readerBookId === "all" ? "active" : ""}" onclick="selectReaderBook('all')">
+          <span>All Highlighted Books</span>
+          <span class="badge">${booksWithHl.length}</span>
+        </button>` +
+        booksWithHl.map(b => `
+          <button class="reader-book-btn ${String(state.readerBookId) === String(b.id) ? "active" : ""}" onclick="selectReaderBook('${b.id}')">
+            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${b.title}</span>
+            <span class="badge st-hl">${b.highlights.length}</span>
+          </button>
+        `).join("");
+
+      const rq = state.readerSearch.trim().toLowerCase();
+      const targetBooks = state.readerBookId === "all"
+        ? booksWithHl
+        : booksWithHl.filter(b => String(b.id) === String(state.readerBookId));
+
+      const cards = [];
+      targetBooks.forEach(b => {
+        b.highlights.forEach((q, idx) => {
+          if (rq && !`${q} ${b.title} ${b.author}`.toLowerCase().includes(rq)) return;
+          cards.push(`
+            <div class="quote-card">
+              <div>"${q}"</div>
+              <div class="quote-card-meta">
+                <span><strong>${b.title}</strong> — ${b.author}</span>
+                <span>#${idx + 1}</span>
+              </div>
+            </div>
+          `);
+        });
+      });
+
+      document.getElementById("reader-feed").innerHTML = cards.length
+        ? cards.slice(0, 150).join("")
+        : `<div class="panel" style="color:var(--muted);">No highlights match your filter.</div>`;
     }
 
-    function parseCsvLine(line) {
-      const res = [];
-      let cur = "", inQuotes = false;
-      for (let i = 0; i < line.length; i++) {
-        const ch = line[i];
-        if (ch === '"') {
-          if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
-          else inQuotes = !inQuotes;
-        } else if (ch === "," && !inQuotes) {
-          res.push(cur); cur = "";
-        } else {
-          cur += ch;
-        }
-      }
-      res.push(cur);
-      return res;
+    function selectReaderBook(id) {
+      state.readerBookId = id;
+      renderHighlightReader();
     }
-
-    document.getElementById("csv-import-input").addEventListener("change", e => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const lines = reader.result.split(/\r?\n/).filter(l => l.trim());
-        if (lines.length < 2) return;
-        const headers = parseCsvLine(lines[0]).map(h => h.trim());
-        const idx = name => headers.indexOf(name);
-        const imported = [];
-        for (let i = 1; i < lines.length; i++) {
-          const cols = parseCsvLine(lines[i]);
-          const title = (cols[idx("Title")] || "").trim();
-          if (!title) continue;
-          const author = (cols[idx("Author")] || "Unknown Author").trim();
-          const rawTopic = (cols[idx("Topics")] || "").trim();
-          const topic = (!rawTopic || rawTopic === "#REF!") ? "General" : rawTopic;
-          const rawPages = (cols[idx("Pages")] || "").trim();
-          const pages = Number(rawPages) || 0;
-          const format = (cols[idx("Format")] || "Kindle Edition").trim() || "Kindle Edition";
-          const existing = state.books.find(b => b.title.toLowerCase() === title.toLowerCase());
-          imported.push({
-            id: existing ? existing.id : "csv-" + i,
-            title,
-            author,
-            topic,
-            pages,
-            format,
-            status: existing ? existing.status : "Want to Read",
-            manualStatus: existing ? existing.manualStatus : false,
-            highlights: existing ? existing.highlights : []
-          });
-        }
-        state.books = reconcileBooks(imported, false);
-        saveBooks();
-        renderAll();
-      };
-      reader.readAsText(file);
-    });
 
     function renderAll() {
       renderTopPanels();
       renderFiltersAndSummary();
       renderGrid();
+      if (state.view === "reader") renderHighlightReader();
     }
 
-    document.getElementById("search-input").addEventListener("input", e => {
-      state.search = e.target.value;
-      renderGrid();
-    });
-    document.getElementById("topic-filter").addEventListener("change", e => {
-      state.topicFilter = e.target.value;
-      renderGrid();
-    });
-    document.getElementById("format-filter").addEventListener("change", e => {
-      state.formatFilter = e.target.value;
-      renderGrid();
-    });
-    document.getElementById("sort-select").addEventListener("change", e => {
-      state.sortBy = e.target.value;
-      renderGrid();
-    });
-    document.getElementById("next-highlight-btn").addEventListener("click", () => {
-      state.highlightIdx += 1;
-      renderTopPanels();
-    });
-    document.getElementById("pick-next-btn").addEventListener("click", pickNextRead);
-    document.getElementById("pick-again-btn").addEventListener("click", pickNextRead);
-    document.getElementById("pick-close-btn").addEventListener("click", () => {
-      document.getElementById("pick-banner").classList.remove("open");
+    /* Events */
+    document.querySelectorAll(".mode-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mode-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.view = btn.dataset.view;
+        document.getElementById("view-library").style.display = state.view === "library" ? "block" : "none";
+        document.getElementById("view-reader").style.display = state.view === "reader" ? "block" : "none";
+        if (state.view === "reader") renderHighlightReader();
+      });
     });
 
-    document.getElementById("reset-reconcile-btn").addEventListener("click", () => {
-      state.books = reconcileBooks(state.books, true);
-      saveBooks();
-      renderAll();
+    document.getElementById("pick-roll-btn").addEventListener("click", rollNextRead);
+    document.getElementById("search-input").addEventListener("input", e => { state.search = e.target.value; renderGrid(); });
+    document.getElementById("topic-filter").addEventListener("change", e => { state.topicFilter = e.target.value; renderGrid(); });
+    document.getElementById("format-filter").addEventListener("change", e => { state.formatFilter = e.target.value; renderGrid(); });
+    document.getElementById("sort-select").addEventListener("change", e => { state.sortBy = e.target.value; renderGrid(); });
+
+    document.getElementById("reader-search").addEventListener("input", e => {
+      state.readerSearch = e.target.value;
+      renderHighlightReader();
+    });
+    document.getElementById("reader-shuffle-btn").addEventListener("click", () => {
+      const booksWithHl = state.books.filter(b => b.highlights.length > 0);
+      if (!booksWithHl.length) return;
+      const randomBook = booksWithHl[Math.floor(Math.random() * booksWithHl.length)];
+      state.readerBookId = randomBook.id;
+      renderHighlightReader();
+    });
+
+    document.getElementById("modal-close-btn").addEventListener("click", () => {
+      document.getElementById("book-modal").classList.remove("open");
+    });
+    document.getElementById("book-modal").addEventListener("click", e => {
+      if (e.target.id === "book-modal") document.getElementById("book-modal").classList.remove("open");
+    });
+
+    document.getElementById("sync-catalog-btn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      initCatalog(true);
     });
 
     document.getElementById("toggle-add-btn").addEventListener("click", () => {
@@ -727,7 +889,7 @@
       const highlights = hlRaw ? [hlRaw] : [];
 
       state.books.unshift({
-        id: "b_" + Date.now(),
+        id: "custom_" + Date.now(),
         title,
         author,
         topic,
@@ -735,7 +897,8 @@
         format,
         status,
         manualStatus: true,
-        highlights
+        highlights,
+        highlight_count: highlights.length
       });
       saveBooks();
       ["new-title", "new-author", "new-topic", "new-pages", "new-highlight"].forEach(id => {
@@ -755,7 +918,7 @@
       URL.revokeObjectURL(url);
     });
 
-    renderAll();
+    initCatalog(false);
   </script>
 </body>
 </html>

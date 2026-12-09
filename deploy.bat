@@ -1,7 +1,6 @@
 @echo off
 cd /d "D:\Projects\Book_Review_Project"
-python "D:\VS_Code\build_book_catalog.py"
-git add .
-git commit -m "update"
+git add index.html catalog.json deploy.bat .gitignore
+git commit -m "update book vault with deduped catalog and highlights"
 git push
 pause
