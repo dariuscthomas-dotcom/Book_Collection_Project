@@ -380,11 +380,13 @@
 </head>
 <body>
   <nav class="top-nav">
-    <a class="nav-brand" href="https://personalwebsite-cyan-eta.vercel.app">Darius Vault</a>
+    <a class="nav-brand" href="/">Darius Vault</a>
     <div class="nav-links">
-      <a href="https://personalwebsite-cyan-eta.vercel.app">Home</a>
-      <a class="active" href="https://bookcollectionproject.vercel.app">Books</a>
-      <a href="https://movietvproject.vercel.app">Media</a>
+      <a href="/">Home</a>
+      <a class="active" href="/books">Books</a>
+      <a href="/media">Media</a>
+      <a href="https://substack.com/@dsallupinyaarea?utm_source=share&utm_medium=android&r=7nic6" target="_blank" rel="noopener">Substack</a>
+      <a href="https://youtube.com/@outthetrunkpod?si=TfHYCWmU1QCwSkRn" target="_blank" rel="noopener">Out The Trunk Pod</a>
     </div>
   </nav>
 
@@ -556,7 +558,7 @@
 
     async function initCatalog(forceReset = false) {
       try {
-        const res = await fetch("./catalog.json?t=" + Date.now());
+        const res = await fetch("/books/catalog.json?t=" + Date.now());
         if (!res.ok) throw new Error("Feed unavailable");
         const data = await res.json();
         const catalogBooks = applyReconcileRules(data.books || []);
